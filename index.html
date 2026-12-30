@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>มีจดหมายมาด้วยนะ</title>
-<link href="https://fonts.googleapis.com/css2?
- family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2? family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -21,6 +20,16 @@
     overflow-x: hidden;
     user-select: none;
     -webkit-user-select: none;
+    transition: background 1s ease;
+  }
+  body.black-mode { background: #000000 !important; }
+
+  .envelope-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 340px;
   }
   .header-text {
     font-size: 1.4rem;
@@ -36,60 +45,42 @@
     margin-bottom: 24px;
     text-align: center;
   }
-
-  /* 1. หน้าซองจดหมาย */
-  .envelope-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 340px;
-  }
   .envelope-box {
     position: relative;
-    width: 320px;
-    height: 210px;
+    width: 280px;
+    height: 185px;
     background: #ff758c;
     border-radius: 8px;
     box-shadow: 0 12px 30px rgba(0,0,0,0.45);
     cursor: pointer;
     margin-top: 40px;
-    transition: transform 0.3s;
   }
   .flap {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 0;
-    border-left: 160px solid transparent;
-    border-right: 160px solid transparent;
-    border-top: 120px solid #ff5277;
+    top: 0; left: 0;
+    width: 0; height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 105px solid #ff5277;
     transform-origin: top;
     transition: transform 0.6s ease;
     z-index: 4;
   }
-  .envelope-box.opened .flap {
-    transform: rotateX(180deg);
-    z-index: 1;
-  }
+  .envelope-box.opened .flap { transform: rotateX(180deg); z-index: 1; }
   .pocket {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 0;
-    border-left: 160px solid #ff8fa3;
-    border-right: 160px solid #ff8fa3;
-    border-bottom: 115px solid #ff758c;
-    border-top: 95px solid transparent;
+    bottom: 0; left: 0;
+    width: 0; height: 0;
+    border-left: 140px solid #ff8fa3;
+    border-right: 140px solid #ff8fa3;
+    border-bottom: 100px solid #ff758c;
+    border-top: 85px solid transparent;
     border-radius: 0 0 8px 8px;
     z-index: 3;
   }
   .heart-seal {
     position: absolute;
-    top: 82px;
-    left: 50%;
+    top: 82px; left: 50%;
     transform: translate(-50%, -50%);
     font-size: 2.2rem;
     z-index: 5;
@@ -100,8 +91,7 @@
 
   .intro-card {
     position: absolute;
-    bottom: 12px;
-    left: 50%;
+    bottom: 12px; left: 50%;
     transform: translateX(-50%);
     width: 250px;
     background: #fffdf9;
@@ -120,75 +110,154 @@
     bottom: 145px;
     opacity: 1;
     z-index: 6;
-    width: 340px;
+    width: 330px;
+    font-size: 1.02rem;
     padding: 22px 18px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-   font-size: 1.05rem;
   }
-
   .main-btn {
-    margin-top: 26px;
+    margin-top: 28px;
     background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
     border: none;
     color: #fff;
-    padding: 12px 26px;
+    padding: 13px 28px;
     border-radius: 30px;
     font-family: 'Mali', sans-serif;
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 6px 20px rgba(255, 117, 140, 0.45);
   }
 
-  /* 2. หน้าสตอรี่รูปภาพ (เลื่อนอัตโนมัติ) */
+  /* ฉากแชต อำไพรินทร์ */
+  .chat-screen {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    max-width: 380px;
+    height: 500px;
+    background: #8cabd9;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    animation: fadeIn 0.5s ease;
+  }
+  .chat-header {
+    background: #2b3544;
+    color: #fff;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .chat-body {
+    flex: 1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .chat-date {
+    align-self: center;
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-size: 0.78rem;
+    padding: 4px 14px;
+    border-radius: 14px;
+    margin: 6px 0 10px 0;
+  }
+  .msg-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    animation: popMsg 0.35s ease;
+  }
+  .avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: #ff8fa3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .bubble-left {
+    background: #ffffff;
+    color: #222;
+    padding: 10px 15px;
+    border-radius: 18px;
+    border-top-left-radius: 4px;
+    font-size: 0.98rem;
+    max-width: 75%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    line-height: 1.5;
+  }
+  .typing-indicator { display: none; align-items: center; gap: 8px; }
+  .typing-dots {
+    background: rgba(255,255,255,0.85);
+    color: #555;
+    padding: 8px 14px;
+    border-radius: 18px;
+    font-size: 0.85rem;
+  }
+
+  /* จอดำคั่นฉาก */
+  .blackout-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 50;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  /* หน้าสตอรี่รูปภาพ */
   .story-section {
     display: none;
     flex-direction: column;
     align-items: center;
     width: 100%;
     max-width: 360px;
+    animation: fadeIn 0.8s ease;
   }
   .polaroid-frame {
     background: #fff;
     padding: 10px 12px 22px 12px;
     border-radius: 10px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    box-shadow: 0 10px 30px rgba(255,255,255,0.12);
     width: 100%;
     text-align: center;
   }
   .progress-track {
-    width: 100%;
-    height: 5px;
+    width: 100%; height: 5px;
     background: #eee;
     border-radius: 5px;
     overflow: hidden;
     margin-bottom: 10px;
   }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #ff758c, #ff7eb3);
-  }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff758c, #ff7eb3); }
   .polaroid-frame img {
-    width: 100%;
-    height: 290px;
+    width: 100%; height: 300px;
     object-fit: cover;
     border-radius: 6px;
     display: block;
   }
 
-  /* 3. ม้วนจดหมายตอนท้าย */
+  /* ม้วนจดหมายตอนท้าย */
   .scroll-wrapper {
     display: none;
     width: 100%;
-    max-width: 520px;
+    max-width: 500px;
     flex-direction: column;
     align-items: center;
     animation: slideUp 0.8s ease;
   }
   .roller {
-    width: 106%;
-    height: 24px;
+    width: 106%; height: 24px;
     background: linear-gradient(to bottom, #f5b041, #d68910, #9c640c);
     border-radius: 12px;
     box-shadow: 0 5px 12px rgba(0,0,0,0.5);
@@ -196,13 +265,9 @@
     z-index: 3;
   }
   .roller::before, .roller::after {
-    content: '';
-    position: absolute;
-    top: 4px;
-    width: 10px;
-    height: 16px;
-    background: #7e5109;
-    border-radius: 4px;
+    content: ''; position: absolute; top: 4px;
+    width: 10px; height: 16px;
+    background: #7e5109; border-radius: 4px;
   }
   .roller::before { left: -6px; }
   .roller::after { right: -6px; }
@@ -210,56 +275,42 @@
     width: 96%;
     background: linear-gradient(to bottom, #fdf5e6, #f5e6cc);
     color: #4a3525;
-    padding: 44px 34px;
-    box-shadow: inset 0 10px 15px -10px rgba(0,0,0,0.25),
-                inset 0 -10px 15px -10px rgba(0,0,0,0.25),
-                0 10px 25px rgba(0,0,0,0.4);
+    padding: 40px 30px;
+    box-shadow: inset 0 10px 15px -10px rgba(0,0,0,0.25), inset 0 -10px 15px -10px rgba(0,0,0,0.25), 0 10px 25px rgba(0,0,0,0.4);
     line-height: 1.8;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
   }
-  .salutation { font-weight: 700; color: #c0392b; font-size: 1.2rem; margin-bottom: 12px; }
+  .salutation { font-weight: 700; color: #c0392b; font-size: 1.4rem; margin-bottom: 12px; }
   .message p { margin-bottom: 14px; }
   .signature { text-align: right; margin-top: 20px; font-weight: 600; color: #7e5109; }
 
   .music-btn {
-    position: fixed;
-    bottom: 18px;
-    right: 18px;
-    background: rgba(255, 255, 255, 0.18);
+    position: fixed; bottom: 18px; right: 18px;
+    background: rgba(255, 255, 255, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.35);
-    color: #fff;
-    padding: 8px 15px;
-    border-radius: 20px;
-    font-family: 'Mali', sans-serif;
-    font-size: 0.85rem;
-    cursor: pointer;
-    backdrop-filter: blur(6px);
-    z-index: 20;
-    display: none;
+    color: #fff; padding: 8px 15px; border-radius: 20px;
+    font-family: 'Mali', sans-serif; font-size: 0.85rem;
+    cursor: pointer; z-index: 60; display: none;
   }
-
   .confetti {
-    position: fixed;
-    top: -10px;
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
-    z-index: 10;
+    position: fixed; top: -10px; width: 10px; height: 10px;
+    border-radius: 2px; z-index: 40;
     animation: fall linear forwards;
   }
   @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: 0; } }
   @keyframes pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.15); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes popMsg { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
   @keyframes slideUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
   #yt-player { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 </style>
 </head>
 <body>
 
-  <div class="header-text" id="headerText">มีจดหมายส่งถึงพี่เจล 💌</div>
-  <div class="sub-text" id="subText">แตะที่ซองจดหมายเพื่อเปิดดูนะ</div>
-
-  <!-- ขั้นตอนที่ 1: หน้าซองจดหมาย -->
+  <!-- ขั้นตอนที่ 1: ซองจดหมายและกระดาษเกริ่นนำ -->
   <div class="envelope-section" id="envelopeSection">
+    <div class="header-text" id="headerText">มีจดหมายส่งถึงพี่เจล 💌</div>
+    <div class="sub-text" id="subText">แตะที่ซองจดหมายเพื่อเปิดดูนะ</div>
     <div class="envelope-box" id="envelopeBox" onclick="openEnvelope()">
       <div class="flap"></div>
       <div class="heart-seal">💖</div>
@@ -270,10 +321,28 @@
       <div class="pocket"></div>
     </div>
     <button class="main-btn" id="openEnvBtn" onclick="openEnvelope()">💌 แตะเพื่อเปิดซองจดหมาย</button>
-    <button class="main-btn" id="goToPhotosBtn" onclick="startStory()" style="display: none; margin-top: 35px;">เปิดดูรูปความทรงจำ ✨</button>
+    <button class="main-btn" id="goToChatBtn" onclick="startChatSequence()" style="display: none; margin-top: 35px;">เปิดดูความทรงจำของเรา ✨</button>
   </div>
 
-  <!-- ขั้นตอนที่ 2: สตอรี่รูปภาพ 36 รูป (เลื่อนอัตโนมัติ) -->
+  <!-- ขั้นตอนที่ 2: วิดีโอหน้าแชต อำไพรินทร์ -->
+  <div class="chat-screen" id="chatScreen">
+    <div class="chat-header">
+      <span>‹</span>
+      <span>อำไพรินทร์</span>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-date">7 กุมภาพันธ์ 2026</div>
+      <div class="typing-indicator" id="typingBox">
+        <div class="avatar">👧🏻</div>
+        <div class="typing-dots">กำลังพิมพ์...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ขั้นตอนที่ 3: ภาพดำคั่นก่อนเข้าสตอรี่ -->
+  <div class="blackout-screen" id="blackoutScreen"></div>
+
+  <!-- ขั้นตอนที่ 4: รูปสตอรี่ทั้งหมด -->
   <div class="story-section" id="storySection">
     <div class="polaroid-frame">
       <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
@@ -281,13 +350,18 @@
       <div id="storyCaption" style="color: #7e5109; font-size: 0.95rem; font-weight: 600; margin-top: 12px;">ความทรงจำที่ 1 / 36 🤍</div>
     </div>
     <div style="display: flex; gap: 10px; margin-top: 18px; width: 100%;">
-      <button id="prevBtn" onclick="changePhoto(-1)" style="flex: 1; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 10px; border-radius: 25px; font-family: 'Mali', sans-serif; font-size: 0.85rem; cursor: pointer; display: none;">⬅️ ก่อนหน้า</button>
-      <button id="nextBtn" onclick="changePhoto(1)" style="flex: 2; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 10px 18px; border-radius: 25px; font-family: 'Mali', sans-serif; font-size: 0.9rem; cursor: pointer;">รูปถัดไป ➡️</button>
+      <button id="prevBtn" onclick="changePhoto(-1)" style="flex: 1; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 10px; border-radius: 25px; font-family: 'Mali', sans-serif; font-size: 0.85rem; cursor: pointer; display: none;">⬅️ ก่อนหน้า</button>
+      <button id="nextBtn" onclick="changePhoto(1)" style="flex: 2; background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 10px 18px; border-radius: 25px; font-family: 'Mali', sans-serif; font-size: 0.9rem; cursor: pointer;">รูปถัดไป ➡️</button>
     </div>
     <div onclick="showFinalLetter()" style="margin-top: 14px; font-size: 0.82rem; color: #d8c8f8; text-decoration: underline; cursor: pointer;">ข้ามไปอ่านจดหมายเลย »</div>
   </div>
 
-  <!-- ขั้นตอนที่ 3: ม้วนจดหมายอวยพรตอนท้าย -->
+  <!-- ขั้นตอนที่ 5: ฉากจอดำขึ้นข้อความ 7 ประโยคก่อนเปิดจดหมาย -->
+  <div id="outroTextScreen" style="display: none; position: fixed; inset: 0; background: #000; z-index: 55; align-items: center; justify-content: center; padding: 24px; text-align: center;">
+    <div id="outroLine" style="color: #fff; font-size: 1.55rem; font-weight: 700; opacity: 0; transition: opacity 0.6s ease; line-height: 1.6;"></div>
+  </div>
+
+  <!-- ขั้นตอนที่ 6: ม้วนจดหมายอวยพรตอนท้าย -->
   <div class="scroll-wrapper" id="scrollWrapper">
     <div class="roller"></div>
     <div class="paper">
@@ -297,7 +371,7 @@
         <p>ปีใหม่ 2027 นี้ ขอให้เป็นปีที่ใจดีกับพี่เจลเยอะๆ มีรอยยิ้มในทุกๆ วัน สุขภาพแข็งแรง และสมหวังในทุกอย่างที่ตั้งใจไว้เลยนะ</p>
         <p>อยู่ด้วยกันทุกปีเลยนะ 🥺✨</p>
       </div>
-      <div class="signature">จากเบ๊บของพี่เจล</div>
+      <div class="signature">จากหมามึนของพี่เจล</div>
     </div>
     <div class="roller"></div>
   </div>
@@ -310,6 +384,7 @@
     let player;
     let isPlaying = false;
     let envelopeOpened = false;
+    let chatStarted = false;
     let autoTimer = null;
 
     const photoList = [
@@ -327,10 +402,9 @@
 
     function onYouTubeIframeAPIReady() {
       player = new YT.Player('yt-player', {
-        height: '1',
-        width: '1',
+        height: '1', width: '1',
         videoId: YOUTUBE_VIDEO_ID,
-        playerVars: { 'playsinline': 1, 'loop': 1, 'playlist': YOUTUBE_VIDEO_ID }
+        playerVars: { 'playsinline': 1, 'loop': 1, 'playlist': YOUTUBE_VIDEO_ID, 'start': 23 }
       });
     }
 
@@ -341,35 +415,68 @@
       document.getElementById('envelopeBox').classList.add('opened');
       document.getElementById('openEnvBtn').style.display = 'none';
       document.getElementById('subText').innerText = 'อ่านข้อความด้านล่างก่อนนะ ✨';
-      document.getElementById('musicBtn').style.display = 'block';
 
       if (player && typeof player.playVideo === 'function') {
+        player.mute();
         player.playVideo();
-        player.seekTo(7,true);
-        isPlaying = true;
       }
 
       setTimeout(() => {
-        document.getElementById('goToPhotosBtn').style.display = 'inline-block';
+        document.getElementById('goToChatBtn').style.display = 'inline-block';
       }, 900);
     }
 
-    function startStory() {
+    function addChatMessage(text) {
+      const chatBody = document.getElementById('chatBody');
+      const typingBox = document.getElementById('typingBox');
+      const row = document.createElement('div');
+      row.className = 'msg-row';
+      row.innerHTML = '<div class="avatar">👧🏻</div><div class="bubble-left">' + text + '</div>';
+      chatBody.insertBefore(row, typingBox);
+    }
+
+    function startChatSequence() {
+      if (chatStarted) return;
+      chatStarted = true;
+
       document.getElementById('envelopeSection').style.display = 'none';
-      document.getElementById('storySection').style.display = 'flex';
-      document.getElementById('headerText').innerText = 'ความทรงจำของเราในปี 2026 📸';
-      document.getElementById('subText').innerText = 'รูปจะค่อยๆ เลื่อนไปเรื่อยๆ นะ ✨';
-      showPhoto(0);
+      document.getElementById('chatScreen').style.display = 'flex';
+      document.getElementById('typingBox').style.display = 'flex';
+
+      setTimeout(() => { addChatMessage('เราชื่ออะไรหรอคะ'); }, 1500);
+      setTimeout(() => {
+        addChatMessage('จีบยากไหมคะ😓');
+        document.getElementById('typingBox').style.display = 'none';
+      }, 3400);
+
+      setTimeout(() => {
+        const blackout = document.getElementById('blackoutScreen');
+        blackout.style.display = 'flex';
+        setTimeout(() => { blackout.style.opacity = '1'; }, 50);
+      }, 5600);
+
+      setTimeout(() => {
+        document.getElementById('chatScreen').style.display = 'none';
+        document.body.classList.add('black-mode');
+        document.getElementById('blackoutScreen').style.display = 'none';
+        document.getElementById('storySection').style.display = 'flex';
+        document.getElementById('musicBtn').style.display = 'block';
+
+        if (player && typeof player.playVideo === 'function') {
+          player.unMute();
+          player.setVolume(100);
+          player.seekTo(23, true);
+          player.playVideo();
+          isPlaying = true;
+        }
+        showPhoto(0);
+      }, 7000);
     }
 
     function showPhoto(idx) {
       clearTimeout(autoTimer);
       currentIdx = idx;
-
-      if (currentIdx >= photoList.length) {
-        showFinalLetter();
-        return;
-      }
+      if (currentIdx >= photoList.length) { showFinalLetter(); return; }
       if (currentIdx < 0) currentIdx = 0;
 
       document.getElementById('storyImg').src = photoList[currentIdx];
@@ -377,13 +484,8 @@
       document.getElementById('prevBtn').style.display = currentIdx > 0 ? 'block' : 'none';
 
       const nextBtn = document.getElementById('nextBtn');
-      if (currentIdx === photoList.length - 1) {
-        nextBtn.innerText = '💌 ไปอ่านจดหมายต่อ';
-      } else {
-        nextBtn.innerText = 'รูปถัดไป ➡️';
-      }
+      nextBtn.innerText = (currentIdx === photoList.length - 1) ? '💌 ไปอ่านจดหมายต่อ' : 'รูปถัดไป ➡️';
 
-      // แถบเวลาวิ่ง 4.5 วินาทีต่อรูป
       const bar = document.getElementById('progressBar');
       bar.style.transition = 'none';
       bar.style.width = '0%';
@@ -391,23 +493,50 @@
       bar.style.transition = 'width 4.5s linear';
       bar.style.width = '100%';
 
-      // เลื่อนรูปถัดไปอัตโนมัติเมื่อครบ 4.5 วินาที
-      autoTimer = setTimeout(() => {
-        showPhoto(currentIdx + 1);
-      }, 4500);
+      autoTimer = setTimeout(() => { showPhoto(currentIdx + 1); }, 4500);
     }
 
-    function changePhoto(step) {
-      showPhoto(currentIdx + step);
-    }
+    function changePhoto(step) { showPhoto(currentIdx + step); }
 
     function showFinalLetter() {
       clearTimeout(autoTimer);
       document.getElementById('storySection').style.display = 'none';
-      document.getElementById('scrollWrapper').style.display = 'flex';
-      document.getElementById('headerText').innerText = 'Happy New Year 2027 ✨';
-      document.getElementById('subText').innerText = 'จดหมายฉบับพิเศษสำหรับพี่เจล';
-      launchConfetti();
+
+      const outroScreen = document.getElementById('outroTextScreen');
+      const outroLine = document.getElementById('outroLine');
+      outroScreen.style.display = 'flex';
+
+      const lines = [
+        'น่ารักใช่ม่ะ',
+        'แต่ยังไม่จบนะคะ',
+        'ยังมีอีกนิดนึง',
+        'ก่อนจะไปดู',
+        'มองหน้าเค้าแล้วจุ้บก่อน',
+        'จุ้บยัง',
+        'จุ้บแล้ว ไปดูตอนสุดท้ายเลย'
+      ];
+
+      let step = 0;
+      function showNextLine() {
+        if (step >= lines.length) {
+          outroScreen.style.display = 'none';
+          document.body.classList.remove('black-mode');
+          document.getElementById('scrollWrapper').style.display = 'flex';
+          launchConfetti();
+          return;
+        }
+
+        outroLine.innerText = lines[step];
+        outroLine.style.opacity = '1';
+
+        setTimeout(() => {
+          outroLine.style.opacity = '0';
+          step++;
+          setTimeout(showNextLine, 600);
+        }, 1800);
+      }
+
+      showNextLine();
     }
 
     function toggleMusic() {
