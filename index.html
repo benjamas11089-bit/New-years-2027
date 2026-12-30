@@ -20,28 +20,158 @@
     overflow-x: hidden;
   }
   .header-text {
-    font-size: 1.45rem;
+    font-size: 1.4rem;
     font-weight: 700;
     color: #ffd57e;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     text-shadow: 0 2px 10px rgba(255, 213, 126, 0.4);
     text-align: center;
-    transition: 0.5s;
   }
   .sub-text {
     font-size: 0.95rem;
     color: #e0d4fc;
     margin-bottom: 24px;
     text-align: center;
-    transition: 0.5s;
   }
-  .scroll-wrapper {
-    width: 100%;
-    max-width: 420px;
+
+  /* 1. สไตล์ซองจดหมายหน้าแรก */
+  .envelope-section {
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
+    max-width: 340px;
+  }
+  .envelope-box {
     position: relative;
+    width: 280px;
+    height: 185px;
+    background: #ff758c;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    cursor: pointer;
+    margin-top: 40px;
+    transition: transform 0.3s;
+  }
+  .envelope-box:hover { transform: scale(1.03); }
+  
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 105px solid #ff5277;
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    z-index: 4;
+  }
+  .envelope-box.opened .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+  }
+
+  .pocket {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid #ff8fa3;
+    border-right: 140px solid #ff8fa3;
+    border-bottom: 100px solid #ff758c;
+    border-top: 85px solid transparent;
+    border-radius: 0 0 8px 8px;
+    z-index: 3;
+  }
+
+  .heart-seal {
+    position: absolute;
+    top: 82px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.2rem;
+    z-index: 5;
+    animation: pulse 1.5s infinite;
+    transition: opacity 0.3s;
+  }
+  .envelope-box.opened .heart-seal { opacity: 0; }
+
+  .intro-card {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    background: #fffdf9;
+    color: #4a3525;
+    padding: 18px 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    z-index: 2;
+    opacity: 0;
+    transition: all 0.8s ease 0.3s;
+  }
+  .envelope-box.opened .intro-card {
+    bottom: 65px;
+    opacity: 1;
+    z-index: 6;
+    width: 300px;
+    padding: 22px 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  }
+
+  .main-btn {
+    margin-top: 26px;
+    background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+    border: none;
+    color: #fff;
+    padding: 12px 26px;
+    border-radius: 30px;
+    font-family: 'Mali', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 117, 140, 0.45);
+  }
+
+  /* 2. สไตล์หน้าสตอรี่รูปภาพ */
+  .story-section {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 360px;
+  }
+  .polaroid-frame {
+    background: #fff;
+    padding: 12px 12px 22px 12px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    width: 100%;
+    text-align: center;
+  }
+  .polaroid-frame img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+  }
+
+  /* 3. สไตล์ม้วนจดหมายตอนท้าย */
+  .scroll-wrapper {
+    display: none;
+    width: 100%;
+    max-width: 420px;
+    flex-direction: column;
+    align-items: center;
+    animation: slideUp 0.8s ease;
   }
   .roller {
     width: 106%;
@@ -63,89 +193,38 @@
   }
   .roller::before { left: -6px; }
   .roller::after { right: -6px; }
-
-  /* ส่วนกระดาษที่คลี่กางออกได้ */
   .paper {
     width: 96%;
     background: linear-gradient(to bottom, #fdf5e6, #f5e6cc);
     color: #4a3525;
-    max-height: 0;
-    padding: 0 26px;
-    overflow: hidden;
-    opacity: 0;
+    padding: 32px 26px;
     box-shadow: inset 0 10px 15px -10px rgba(0,0,0,0.25),
                 inset 0 -10px 15px -10px rgba(0,0,0,0.25),
                 0 10px 25px rgba(0,0,0,0.4);
     line-height: 1.8;
     font-size: 1.05rem;
-    transition: max-height 1.3s ease-in-out, padding 1.1s ease-in-out, opacity 0.8s ease;
   }
-  .scroll-wrapper.open .paper {
-    max-height: 650px;
-    padding: 32px 26px;
-    opacity: 1;
-  }
-
-  /* ตราครั่งปิดผนึกตอนยังไม่เปิด */
-  .wax-seal {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 54px;
-    height: 54px;
-    background: radial-gradient(circle at 30% 30%, #e74c3c, #922b21);
-    border-radius: 50%;
-    border: 3px solid #c0392b;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-    z-index: 4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-    cursor: pointer;
-    animation: pulse 1.6s infinite;
-    transition: 0.4s;
-  }
-  .scroll-wrapper.open .wax-seal {
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, -50%) scale(1.5);
-  }
-
   .salutation { font-weight: 700; color: #c0392b; font-size: 1.2rem; margin-bottom: 12px; }
   .message p { margin-bottom: 14px; }
   .signature { text-align: right; margin-top: 20px; font-weight: 600; color: #7e5109; }
 
-  .open-btn {
-    margin-top: 28px;
-    background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
-    border: none;
-    color: #fff;
-    padding: 13px 28px;
-    border-radius: 30px;
-    font-family: 'Mali', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 6px 20px rgba(255, 117, 140, 0.45);
-    animation: pulse 1.6s infinite;
-  }
   .music-btn {
-    margin-top: 22px;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     color: #fff;
-    padding: 9px 18px;
-    border-radius: 25px;
+    padding: 8px 15px;
+    border-radius: 20px;
     font-family: 'Mali', sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     cursor: pointer;
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(6px);
+    z-index: 20;
     display: none;
   }
 
-  /* เอฟเฟกต์พลุกระดาษ */
   .confetti {
     position: fixed;
     top: -10px;
@@ -155,94 +234,47 @@
     z-index: 10;
     animation: fall linear forwards;
   }
-  @keyframes fall {
-    to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
-  }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
-  }
-  .wax-seal { animation: sealPulse 1.6s infinite; }
-  @keyframes sealPulse {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); }
-    50% { transform: translate(-50%, -50%) scale(1.08); }
-  }
+  @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: 0; } }
+  @keyframes pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.15); } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
   #yt-player { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 </style>
 </head>
 <body>
 
-  <div class="header-text" id="headerText">ส่งท้ายปี 2026... มีจดหมายถึงพี่เจล 💌</div>
-  <div class="sub-text" id="subText">แตะที่ตราประทับหรือกดปุ่มด้านล่างเพื่อเปิดอ่านนะ</div>
-    <!-- โซนเปิดดูรูปทีละใบ (เหมือนสตอรี่) -->
-  <div id="storySection" style="display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 360px; margin-bottom: 10px;">
-    <div style="background: #fff; padding: 12px 12px 24px 12px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.45); width: 100%; text-align: center; transition: 0.3s;">
-      <img id="storyImg" src="1785474457626.jpg" style="width: 100%; height: 280px; object-fit: cover; border-radius: 6px; display: block;">
+  <div class="header-text" id="headerText">มีจดหมายส่งถึงพี่เจล 💌</div>
+  <div class="sub-text" id="subText">แตะที่ซองจดหมายเพื่อเปิดดูนะ</div>
+
+  <!-- ขั้นตอนที่ 1: หน้าซองจดหมาย -->
+  <div class="envelope-section" id="envelopeSection">
+    <div class="envelope-box" id="envelopeBox" onclick="openEnvelope()">
+      <div class="flap"></div>
+      <div class="heart-seal">💖</div>
+      <div class="intro-card">
+        <p style="font-weight: 700; color: #c0392b; margin-bottom: 6px;">ถึงพี่เจล 🥺💖</p>
+        <p>ก่อนเปิดดูของข้างใน อยากให้พี่เห็นรูปความทรงจำที่ผ่านมาของเราในปี 2026 และซองจดหมายนี้เค้าตั้งใจทำให้พี่มากๆ นะ</p>
+      </div>
+      <div class="pocket"></div>
+    </div>
+    <button class="main-btn" id="goToPhotosBtn" onclick="startStory()" style="display: none; margin-top: 35px;">เปิดดูรูปความทรงจำ ✨</button>
+  </div>
+
+  <!-- ขั้นตอนที่ 2: สตอรี่รูปภาพ 36 รูป -->
+  <div class="story-section" id="storySection">
+    <div class="polaroid-frame">
+      <img id="storyImg" src="1785474457626.jpg">
       <div id="storyCaption" style="color: #7e5109; font-size: 0.95rem; font-weight: 600; margin-top: 12px;">ความทรงจำที่ 1 / 36 🤍</div>
     </div>
-
     <div style="display: flex; gap: 10px; margin-top: 18px; width: 100%;">
       <button id="prevBtn" onclick="changePhoto(-1)" style="flex: 1; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 11px; border-radius: 25px; font-family: 'Mali', sans-serif; font-size: 0.9rem; cursor: pointer; display: none;">⬅️ ก่อนหน้า</button>
       <button id="nextBtn" onclick="changePhoto(1)" style="flex: 2; background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%); border: none; color: #fff; padding: 11px 20px; border-radius: 25px; font-family: 'Mali', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(255,117,140,0.4);">รูปถัดไป ➡️</button>
     </div>
-
-    <div onclick="finishStory()" style="margin-top: 14px; font-size: 0.82rem; color: #d8c8f8; text-decoration: underline; cursor: pointer;">ข้ามไปเปิดจดหมายเลย »</div>
+    <div onclick="showFinalLetter()" style="margin-top: 14px; font-size: 0.82rem; color: #d8c8f8; text-decoration: underline; cursor: pointer;">ข้ามไปอ่านจดหมายเลย »</div>
   </div>
 
-  <script>
-    const photoList = [
-      '1785474457626.jpg', '1785474464333.jpg', '1786272107081.jpg', '1786272115824.jpg',
-      '1787751455543.jpg', '1791280991546.jpg', '1791293942859.jpg', '1791293965990.jpg',
-      '1792857208016.jpg', '1792857245966.jpg', '1792857250310.jpg', '1794060185625.jpg',
-      '1795244812239.jpg', '1795522535780.jpg', '1795522539809.jpg', '1796815862742.jpg',
-      '1796815889406.jpg', '1796875593951.jpg', '1796875619376.jpg', '1796997903417.jpg',
-      '1796997937065.jpg', '1797242054367.jpg', '1797464212903.jpg', '1797464217858.jpg',
-      '1797910624217.jpg', '1797928678157.jpg', '1798202198324.jpg', '1798202224236.jpg',
-      '1798202267073.jpg', '1798202296235.jpg', '20261108_212024.jpg', 'IMG_20260707_055252_053.jpg',
-      'IMG_20261005_235448_731.jpg', 'IMG_20261011_130132_128.jpg', 'IMG_20261011_130134_359.jpg', 'IMG_20261014_220818_159.jpg'
-    ];
-
-    let currentIdx = 0;
-
-    // ซ่อนม้วนจดหมายไว้ก่อนในตอนแรก
-    window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('scrollWrapper').style.display = 'none';
-      document.getElementById('openBtn').style.display = 'none';
-      document.getElementById('subText').innerText = 'ลองกดเปิดดูรูปความทรงจำของเราทีละใบนะคะ ✨';
-    });
-
-    function changePhoto(step) {
-      currentIdx += step;
-      if (currentIdx >= photoList.length) {
-        finishStory();
-        return;
-      }
-      if (currentIdx < 0) currentIdx = 0;
-
-      document.getElementById('storyImg').src = photoList[currentIdx];
-      document.getElementById('storyCaption').innerText = `ความทรงจำที่ ${currentIdx + 1} / ${photoList.length} 🤍`;
-      document.getElementById('prevBtn').style.display = currentIdx > 0 ? 'block' : 'none';
-
-      const nextBtn = document.getElementById('nextBtn');
-      if (currentIdx === photoList.length - 1) {
-        nextBtn.innerText = '💌 ไปเปิดอ่านจดหมายต่อ ✨';
-      } else {
-        nextBtn.innerText = 'รูปถัดไป ➡️';
-      }
-    }
-
-    function finishStory() {
-      document.getElementById('storySection').style.display = 'none';
-      document.getElementById('scrollWrapper').style.display = 'flex';
-      document.getElementById('openBtn').style.display = 'inline-block';
-      document.getElementById('subText').innerText = 'แตะที่ตราประทับหรือกดปุ่มด้านล่างเพื่อเปิดอ่านนะ';
-    }
-  </script>
-
- 
-<div class="scroll-wrapper" id="scrollWrapper">
+  <!-- ขั้นตอนที่ 3: ม้วนจดหมายอวยพรตอนท้าย -->
+  <div class="scroll-wrapper" id="scrollWrapper">
     <div class="roller"></div>
-    <div class="wax-seal" onclick="openLetter()">💖</div>
     <div class="paper">
       <div class="salutation">ถึงพี่เจล,</div>
       <div class="message">
@@ -255,70 +287,106 @@
     <div class="roller"></div>
   </div>
 
-  <button class="open-btn" id="openBtn" onclick="openLetter()">💌 กดเพื่อเปิดจดหมาย</button>
+  <!-- ปุ่มเปิด/ปิดเพลงมุมขวาล่าง -->
   <button class="music-btn" onclick="toggleMusic()" id="musicBtn">⏸️ ปิดเพลง</button>
   <div id="yt-player"></div>
 
-  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="https://www.youtube.comiframe_api"></script>
   <script>
     const YOUTUBE_VIDEO_ID = 'rc7KnQAh_1I';
     let player;
     let isPlaying = false;
+    let envelopeOpened = false;
 
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player('yt-player', {
-        height: '1',
-        width: '1',
-        videoId: YOUTUBE_VIDEO_ID,
-        playerVars: { 'playsinline': 1, 'loop': 1, 'playlist': YOUTUBE_VIDEO_ID }
-      });
-    }
-
-    function openLetter() {
-      // คลี่ม้วนกระดาษออก
-      document.getElementById('scrollWrapper').classList.add('open');
-      document.getElementById('openBtn').style.display = 'none';
-      document.getElementById('musicBtn').style.display = 'inline-block';
-      document.getElementById('headerText').innerText = 'Happy New Year 2027 ✨';
-      document.getElementById('subText').innerText = 'จดหมายฉบับพิเศษสำหรับพี่เจล';
-
-      // เล่นเพลงอัตโนมัติทันทีที่กดเปิด
-      if (player && typeof player.playVideo === 'function') {
-        player.playVideo();
-        isPlaying = true;
-      }
-
-      // โปรยพลุกระดาษฉลอง
-      launchConfetti();
-    }
-
-    function toggleMusic() {
-      const btn = document.getElementById('musicBtn');
-      if (!player || typeof player.playVideo !== 'function') return;
-      if (isPlaying) {
-        player.pauseVideo();
-        btn.innerText = '🎵 กดเพื่อเปิดเพลง';
-      } else {
-        player.playVideo();
-        btn.innerText = '⏸️ ปิดเพลง';
-      }
-      isPlaying = !isPlaying;
-    }
-
-    function launchConfetti() {
-      const colors = ['#ffd57e', '#ff758c', '#a29bfe', '#55efc4', '#ffeaa7'];
-      for (let i = 0; i < 45; i++) {
-        const conf = document.createElement('div');
-        conf.className = 'confetti';
-        conf.style.left = Math.random() * 100 + 'vw';
-        conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        conf.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
-        conf.style.animationDelay = (Math.random() * 0.5) + 's';
-        document.body.appendChild(conf);
-        setTimeout(() => conf.remove(), 5000);
-      }
-    }
-  </script>
-
+    const photoList = [
+      '1785474457626.jpg', '1785474464333.jpg', '1786272107081.jpg', '1786272115824.jpg',
+      '1787751455543.jpg', '1791280991546.jpg', '1791293942859.jpg', '1791293965990.jpg',
+      '1792857208016.jpg', '1792857245966.jpg', '1792857250310.jpg', '1794060185625.jpg',
+      '1795244812239.jpg', '1795522535780.jpg', '1795522539809.jpg', '1796815862742.jpg',
+      '1796815889406.jpg', '1796875593951.jpg', '1796875619376.jpg', '1796997903417.jpg',
+      '1796997937065.jpg', '1797242054367.jpg', '1797464212903.jpg', '1797464217858.jpg',
+      '1797910624217.jpg', '1797928678157.jpg', '1798202198324.jpg', '1798202224236.jpg',
+      '1798202267073.jpg', '1798202296235.jpg', '20261108_212024.jpg', 'IMG_20260707_055252_053.jpg',
+     'IMG_20261005_235448_731.jpg', 'IMG_20261011_130132_128.jpg', 'IMG_20261011_130134_359.jpg', 'IMG_20261014_220818_159.jpg'
+];
+let currentIdx = 0;
+function onYouTubeIframeAPIReady() 
+player = new YT.Player('yt-player', {
+height: '1',
+width: '1',
+videoId: YOUTUBE_VIDEO_ID,
+playerVars: { 'playsinline': 1, 'loop': 1, 'playlist': YOUTUBE_VIDEO_ID }
+});
+}
+function openEnvelope() {
+if (envelopeOpened) return;
+envelopeOpened = true;
+document.getElementById('envelopeBox').classList.add('opened');
+document.getElementById('subText').innerText = 'อ่านข้อความด้านล่างก่อนนะ ✨';
+document.getElementById('musicBtn').style.display = 'block';
+if (player && typeof player.playVideo === 'function') {
+player.playVideo();
+isPlaying = true;
+}
+setTimeout(() => {
+document.getElementById('goToPhotosBtn').style.display = 'inline-block';
+}, 900);
+}
+function startStory() {
+document.getElementById('envelopeSection').style.display = 'none';
+document.getElementById('storySection').style.display = 'flex';
+document.getElementById('headerText').innerText = 'ความทรงจำของเราในปี 2026 📸';
+document.getElementById('subText').innerText = 'กดปุ่มเพื่อเลื่อนดูทีละรูปนะ';
+}
+function changePhoto(step) {
+currentIdx += step;
+if (currentIdx >= photoList.length) {
+showFinalLetter();
+return;
+}
+if (currentIdx < 0) currentIdx = 0;
+document.getElementById('storyImg').src = photoList[currentIdx];
+document.getElementById('storyCaption').innerText = ความทรงจำที่ ${currentIdx + 1} / ${photoList.length} 🤍;
+document.getElementById('prevBtn').style.display = currentIdx > 0 ? 'block' : 'none';
+const nextBtn = document.getElementById('nextBtn');
+if (currentIdx === photoList.length - 1) {
+nextBtn.innerText = '💌 ไปเปิดอ่านจดหมายฉบับเต็ม';
+} else {
+nextBtn.innerText = 'รูปถัดไป ➡️';
+}
+}
+function showFinalLetter() {
+document.getElementById('storySection').style.display = 'none';
+document.getElementById('scrollWrapper').style.display = 'flex';
+document.getElementById('headerText').innerText = 'Happy New Year 2027 ✨';
+document.getElementById('subText').innerText = 'จดหมายฉบับพิเศษสำหรับพี่เจล';
+launchConfetti();
+}
+function toggleMusic() {
+const btn = document.getElementById('musicBtn');
+if (!player || typeof player.playVideo !== 'function') return;
+if (isPlaying) {
+player.pauseVideo();
+btn.innerText = '🎵 เปิดเพลง';
+} else {
+player.playVideo();
+btn.innerText = '⏸️ ปิดเพลง';
+}
+isPlaying = !isPlaying;
+}
+function launchConfetti() {
+const colors = ['#ffd57e', '#ff758c', '#a29bfe', '#55efc4', '#ffeaa7'];
+for (let i = 0; i < 45; i++) {
+const conf = document.createElement('div');
+conf.className = 'confetti';
+conf.style.left = Math.random() * 100 + 'vw';
+conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+conf.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+conf.style.animationDelay = (Math.random() * 0.5) + 's';
+document.body.appendChild(conf);
+setTimeout(() => conf.remove(), 5000);
+}
+}
+</script>
 </body>
 </html>
