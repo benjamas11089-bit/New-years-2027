@@ -258,6 +258,7 @@
       </div>
       <div class="pocket"></div>
     </div>
+       <button class="main-btn" id="openEnvBtn" onclick="openEnvelope()">💌 แตะเพื่อเปิดซองจดหมาย</button>
     <button class="main-btn" id="goToPhotosBtn" onclick="startStory()" style="display: none; margin-top: 35px;">เปิดดูรูปความทรงจำ ✨</button>
   </div>
 
@@ -324,6 +325,7 @@ function openEnvelope() {
 if (envelopeOpened) return;
 envelopeOpened = true;
 document.getElementById('envelopeBox').classList.add('opened');
+docoment.getElementById('openEnvBtn').style.display = 'none';
 document.getElementById('subText').innerText = 'อ่านข้อความด้านล่างก่อนนะ ✨';
 document.getElementById('musicBtn').style.display = 'block';
 if (player && typeof player.playVideo === 'function') {
