@@ -344,8 +344,8 @@
       document.getElementById('musicBtn').style.display = 'block';
 
       if (player && typeof player.playVideo === 'function') {
-        player.seekTo(7);
         player.playVideo();
+        player.seekTo(7,true);
         isPlaying = true;
       }
 
