@@ -174,6 +174,60 @@
 
   <div class="header-text" id="headerText">ส่งท้ายปี 2026... มีจดหมายถึงพี่เจล 💌</div>
   <div class="sub-text" id="subText">แตะที่ตราประทับหรือกดปุ่มด้านล่างเพื่อเปิดอ่านนะ</div>
+  <!-- แกลเลอรีรูปภาพ 36 รูป (เลื่อนซ้าย-ขวาได้) -->
+  <div id="photoGallery" style="display: flex; gap: 14px; overflow-x: auto; width: 100%; max-width: 420px; padding: 10px 5px 22px 5px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;"></div>
+
+  <script>
+    const photoList = [
+      '1785474457626.jpg',
+      '1785474464333.jpg',
+      '1786272107081.jpg',
+      '1786272115824.jpg',
+      '1787751455543.jpg',
+      '1791280991546.jpg',
+      '1791293942859.jpg',
+      '1791293965990.jpg',
+      '1792857208016.jpg',
+      '1792857245966.jpg',
+      '1792857250310.jpg',
+      '1794060185625.jpg',
+      '1795244812239.jpg',
+      '1795522535780.jpg',
+      '1795522539809.jpg',
+      '1796815862742.jpg',
+      '1796815889406.jpg',
+      '1796875593951.jpg',
+      '1796875619376.jpg',
+      '1796997903417.jpg',
+      '1796997937065.jpg',
+      '1797242054367.jpg',
+      '1797464212903.jpg',
+      '1797464217858.jpg',
+      '1797910624217.jpg',
+      '1797928678157.jpg',
+      '1798202198324.jpg',
+      '1798202224236.jpg',
+      '1798202267073.jpg',
+      '1798202296235.jpg',
+      '20261108_212024.jpg',
+      'IMG_20260707_055252_053.jpg',
+      'IMG_20261005_235448_731.jpg',
+      'IMG_20261011_130132_128.jpg',
+      'IMG_20261011_130134_359.jpg',
+      'IMG_20261014_220818_159.jpg'
+    ];
+
+    const gallery = document.getElementById('photoGallery');
+    photoList.forEach((fileName, index) => {
+      const rotate = index % 2 === 0 ? '-2deg' : '2deg';
+      gallery.innerHTML += `
+        <div style="flex: 0 0 180px; background: #fff; padding: 8px 8px 18px 8px; border-radius: 6px; box-shadow: 0 6px 15px rgba(0,0,0,0.4); transform: rotate(${rotate}); scroll-snap-align: center;">
+          <img src="${fileName}" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; border-radius: 3px; display: block;">
+          <div style="color: #7e5109; font-size: 0.78rem; text-align: center; margin-top: 8px;">ความทรงจำที่ ${index + 1} 🤍</div>
+        </div>
+      `;
+    });
+  </script>
 
   <div class="scroll-wrapper" id="scrollWrapper">
     <div class="roller"></div>
