@@ -174,62 +174,73 @@
 
   <div class="header-text" id="headerText">ส่งท้ายปี 2026... มีจดหมายถึงพี่เจล 💌</div>
   <div class="sub-text" id="subText">แตะที่ตราประทับหรือกดปุ่มด้านล่างเพื่อเปิดอ่านนะ</div>
-  <!-- แกลเลอรีรูปภาพ 36 รูป (เลื่อนซ้าย-ขวาได้) -->
-  <div id="photoGallery" style="display: flex; gap: 14px; overflow-x: auto; width: 100%; max-width: 420px; padding: 10px 5px 22px 5px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;"></div>
+    <!-- โซนเปิดดูรูปทีละใบ (เหมือนสตอรี่) -->
+  <div id="storySection" style="display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 360px; margin-bottom: 10px;">
+    <div style="background: #fff; padding: 12px 12px 24px 12px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.45); width: 100%; text-align: center; transition: 0.3s;">
+      <img id="storyImg" src="1785474457626.jpg" style="width: 100%; height: 280px; object-fit: cover; border-radius: 6px; display: block;">
+      <div id="storyCaption" style="color: #7e5109; font-size: 0.95rem; font-weight: 600; margin-top: 12px;">ความทรงจำที่ 1 / 36 🤍</div>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 18px; width: 100%;">
+      <button id="prevBtn" onclick="changePhoto(-1)" style="flex: 1; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 11px; border-radius: 25px; font-family: 'Mali', sans-serif; font-size: 0.9rem; cursor: pointer; display: none;">⬅️ ก่อนหน้า</button>
+      <button id="nextBtn" onclick="changePhoto(1)" style="flex: 2; background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%); border: none; color: #fff; padding: 11px 20px; border-radius: 25px; font-family: 'Mali', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(255,117,140,0.4);">รูปถัดไป ➡️</button>
+    </div>
+
+    <div onclick="finishStory()" style="margin-top: 14px; font-size: 0.82rem; color: #d8c8f8; text-decoration: underline; cursor: pointer;">ข้ามไปเปิดจดหมายเลย »</div>
+  </div>
 
   <script>
     const photoList = [
-      '1785474457626.jpg',
-      '1785474464333.jpg',
-      '1786272107081.jpg',
-      '1786272115824.jpg',
-      '1787751455543.jpg',
-      '1791280991546.jpg',
-      '1791293942859.jpg',
-      '1791293965990.jpg',
-      '1792857208016.jpg',
-      '1792857245966.jpg',
-      '1792857250310.jpg',
-      '1794060185625.jpg',
-      '1795244812239.jpg',
-      '1795522535780.jpg',
-      '1795522539809.jpg',
-      '1796815862742.jpg',
-      '1796815889406.jpg',
-      '1796875593951.jpg',
-      '1796875619376.jpg',
-      '1796997903417.jpg',
-      '1796997937065.jpg',
-      '1797242054367.jpg',
-      '1797464212903.jpg',
-      '1797464217858.jpg',
-      '1797910624217.jpg',
-      '1797928678157.jpg',
-      '1798202198324.jpg',
-      '1798202224236.jpg',
-      '1798202267073.jpg',
-      '1798202296235.jpg',
-      '20261108_212024.jpg',
-      'IMG_20260707_055252_053.jpg',
-      'IMG_20261005_235448_731.jpg',
-      'IMG_20261011_130132_128.jpg',
-      'IMG_20261011_130134_359.jpg',
-      'IMG_20261014_220818_159.jpg'
+      '1785474457626.jpg', '1785474464333.jpg', '1786272107081.jpg', '1786272115824.jpg',
+      '1787751455543.jpg', '1791280991546.jpg', '1791293942859.jpg', '1791293965990.jpg',
+      '1792857208016.jpg', '1792857245966.jpg', '1792857250310.jpg', '1794060185625.jpg',
+      '1795244812239.jpg', '1795522535780.jpg', '1795522539809.jpg', '1796815862742.jpg',
+      '1796815889406.jpg', '1796875593951.jpg', '1796875619376.jpg', '1796997903417.jpg',
+      '1796997937065.jpg', '1797242054367.jpg', '1797464212903.jpg', '1797464217858.jpg',
+      '1797910624217.jpg', '1797928678157.jpg', '1798202198324.jpg', '1798202224236.jpg',
+      '1798202267073.jpg', '1798202296235.jpg', '20261108_212024.jpg', 'IMG_20260707_055252_053.jpg',
+      'IMG_20261005_235448_731.jpg', 'IMG_20261011_130132_128.jpg', 'IMG_20261011_130134_359.jpg', 'IMG_20261014_220818_159.jpg'
     ];
 
-    const gallery = document.getElementById('photoGallery');
-    photoList.forEach((fileName, index) => {
-      const rotate = index % 2 === 0 ? '-2deg' : '2deg';
-      gallery.innerHTML += `
-        <div style="flex: 0 0 180px; background: #fff; padding: 8px 8px 18px 8px; border-radius: 6px; box-shadow: 0 6px 15px rgba(0,0,0,0.4); transform: rotate(${rotate}); scroll-snap-align: center;">
-          <img src="${fileName}" loading="lazy" style="width: 100%; height: 180px; object-fit: cover; border-radius: 3px; display: block;">
-          <div style="color: #7e5109; font-size: 0.78rem; text-align: center; margin-top: 8px;">ความทรงจำที่ ${index + 1} 🤍</div>
-        </div>
-      `;
+    let currentIdx = 0;
+
+    // ซ่อนม้วนจดหมายไว้ก่อนในตอนแรก
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('scrollWrapper').style.display = 'none';
+      document.getElementById('openBtn').style.display = 'none';
+      document.getElementById('subText').innerText = 'ลองกดเปิดดูรูปความทรงจำของเราทีละใบนะคะ ✨';
     });
+
+    function changePhoto(step) {
+      currentIdx += step;
+      if (currentIdx >= photoList.length) {
+        finishStory();
+        return;
+      }
+      if (currentIdx < 0) currentIdx = 0;
+
+      document.getElementById('storyImg').src = photoList[currentIdx];
+      document.getElementById('storyCaption').innerText = `ความทรงจำที่ ${currentIdx + 1} / ${photoList.length} 🤍`;
+      document.getElementById('prevBtn').style.display = currentIdx > 0 ? 'block' : 'none';
+
+      const nextBtn = document.getElementById('nextBtn');
+      if (currentIdx === photoList.length - 1) {
+        nextBtn.innerText = '💌 ไปเปิดอ่านจดหมายต่อ ✨';
+      } else {
+        nextBtn.innerText = 'รูปถัดไป ➡️';
+      }
+    }
+
+    function finishStory() {
+      document.getElementById('storySection').style.display = 'none';
+      document.getElementById('scrollWrapper').style.display = 'flex';
+      document.getElementById('openBtn').style.display = 'inline-block';
+      document.getElementById('subText').innerText = 'แตะที่ตราประทับหรือกดปุ่มด้านล่างเพื่อเปิดอ่านนะ';
+    }
   </script>
 
-  <div class="scroll-wrapper" id="scrollWrapper">
+ 
+<div class="scroll-wrapper" id="scrollWrapper">
     <div class="roller"></div>
     <div class="wax-seal" onclick="openLetter()">💖</div>
     <div class="paper">
