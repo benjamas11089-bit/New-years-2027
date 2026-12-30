@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>มีจดหมายมาด้วยนะ</title>
-<link href="https://fonts.googleapis.com/css2? family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?
+ family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -247,14 +248,61 @@
     display: block;
   }
 
-  /* ม้วนจดหมายตอนท้าย */
-  .scroll-wrapper {
+  /* ม้วนจดหมายตอนท้าย + รูปเลื่อน 2 ฝั่ง */
+  .final-stage {
     display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
     width: 100%;
-    max-width: 500px;
+    max-width: 960px;
+    animation: slideUp 0.8s ease;
+  }
+  .side-marquee {
+    width: 125px;
+    height: 460px;
+    overflow: hidden;
+    border-radius: 12px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .marquee-track {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: scrollUp 35s linear infinite;
+  }
+  .marquee-track.reverse {
+    animation: scrollDown 35s linear infinite;
+  }
+  .marquee-track img {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  }
+  @keyframes scrollUp { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+  @keyframes scrollDown { 0% { transform: translateY(-50%); } 100% { transform: translateY(0); } }
+
+  @media (max-width: 720px) {
+    .final-stage { flex-direction: column; gap: 16px; }
+    .side-marquee { width: 100%; max-width: 480px; height: 95px; }
+    .marquee-track, .marquee-track.reverse { flex-direction: row; width: max-content; }
+    .marquee-track { animation: scrollLeft 40s linear infinite; }
+    .marquee-track.reverse { animation: scrollRight 40s linear infinite; }
+    .marquee-track img { width: 90px; height: 90px; }
+  }
+  @keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes scrollRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+
+  .scroll-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 480px;
     flex-direction: column;
     align-items: center;
-    animation: slideUp 0.8s ease;
   }
   .roller {
     width: 106%; height: 24px;
@@ -273,16 +321,17 @@
   .roller::after { right: -6px; }
   .paper {
     width: 96%;
+    min-height: 320px;
     background: linear-gradient(to bottom, #fdf5e6, #f5e6cc);
     color: #4a3525;
-    padding: 40px 30px;
+    padding: 36px 28px;
     box-shadow: inset 0 10px 15px -10px rgba(0,0,0,0.25), inset 0 -10px 15px -10px rgba(0,0,0,0.25), 0 10px 25px rgba(0,0,0,0.4);
-    line-height: 1.8;
-    font-size: 1.2rem;
+    line-height: 1.85;
+    font-size: 1.18rem;
   }
-  .salutation { font-weight: 700; color: #c0392b; font-size: 1.4rem; margin-bottom: 12px; }
+  .salutation { font-weight: 700; color: #c0392b; font-size: 1.38rem; margin-bottom: 12px; }
   .message p { margin-bottom: 14px; }
-  .signature { text-align: right; margin-top: 20px; font-weight: 600; color: #7e5109; }
+  .signature { text-align: right; margin-top: 20px; font-weight: 600; color: #7e5109; opacity: 0; transition: opacity 0.8s ease; }
 
   .music-btn {
     position: fixed; bottom: 18px; right: 18px;
@@ -356,24 +405,30 @@
     <div onclick="showFinalLetter()" style="margin-top: 14px; font-size: 0.82rem; color: #d8c8f8; text-decoration: underline; cursor: pointer;">ข้ามไปอ่านจดหมายเลย »</div>
   </div>
 
-  <!-- ขั้นตอนที่ 5: ฉากจอดำขึ้นข้อความ 7 ประโยคก่อนเปิดจดหมาย -->
-  <div id="outroTextScreen" style="display: none; position: fixed; inset: 0; background: #000; z-index: 55; align-items: center; justify-content: center; padding: 24px; text-align: center;">
-    <div id="outroLine" style="color: #fff; font-size: 1.55rem; font-weight: 700; opacity: 0; transition: opacity 0.6s ease; line-height: 1.6;"></div>
+  <!-- ขั้นตอนที่ 5: ฉากจอดำขึ้นข้อความ 7 ประโยค (ตัวใหญ่ + นานขึ้น) -->
+  <div id="outroTextScreen" style="display: none; position: fixed; inset: 0; background: #000; z-index: 55; align-items: center; justify-content: center; padding: 28px; text-align: center;">
+    <div id="outroLine" style="color: #fff; font-size: 2rem; font-weight: 700; opacity: 0; transition: opacity 0.8s ease; line-height: 1.6; text-shadow: 0 2px 15px rgba(255,255,255,0.3);"></div>
   </div>
 
-  <!-- ขั้นตอนที่ 6: ม้วนจดหมายอวยพรตอนท้าย -->
-  <div class="scroll-wrapper" id="scrollWrapper">
-    <div class="roller"></div>
-    <div class="paper">
-      <div class="salutation">ถึงพี่เจล,</div>
-      <div class="message">
-        <p>ขอบคุณที่อยู่ข้างกันมาตลอดทั้งปีนะ ทั้งวันที่ดี วันที่เหนื่อย และทุกช่วงเวลาที่ผ่านเข้ามา</p>
-        <p>ปีใหม่ 2027 นี้ ขอให้เป็นปีที่ใจดีกับพี่เจลเยอะๆ มีรอยยิ้มในทุกๆ วัน สุขภาพแข็งแรง และสมหวังในทุกอย่างที่ตั้งใจไว้เลยนะ</p>
-        <p>อยู่ด้วยกันทุกปีเลยนะ 🥺✨</p>
+  <!-- ขั้นตอนที่ 6: ม้วนจดหมายพิมพ์ทีละตัว + รูปเลื่อน 2 ฝั่ง -->
+  <div class="final-stage" id="finalStage">
+    <div class="side-marquee"><div class="marquee-track" id="leftTrack"></div></div>
+
+    <div class="scroll-wrapper" id="scrollWrapper">
+      <div class="roller"></div>
+      <div class="paper">
+        <div class="salutation" id="typeSalutation"></div>
+        <div class="message">
+          <p id="typeP1"></p>
+          <p id="typeP2"></p>
+          <p id="typeP3"></p>
+        </div>
+        <div class="signature" id="typeSig">จากเบ๊บของพี่เจล</div>
       </div>
-      <div class="signature">จากหมามึนของพี่เจล</div>
+      <div class="roller"></div>
     </div>
-    <div class="roller"></div>
+
+    <div class="side-marquee"><div class="marquee-track reverse" id="rightTrack"></div></div>
   </div>
 
   <button class="music-btn" onclick="toggleMusic()" id="musicBtn">⏸️ ปิดเพลง</button>
@@ -498,6 +553,35 @@
 
     function changePhoto(step) { showPhoto(currentIdx + step); }
 
+    // ฟังก์ชันพิมพ์ตัวอักษรทีละตัวในจดหมาย
+    function typeWriter(elementId, text, speed, callback) {
+      const el = document.getElementById(elementId);
+      let i = 0;
+      function typeChar() {
+        if (i < text.length) {
+          el.textContent += text.charAt(i);
+          i++;
+          setTimeout(typeChar, speed);
+        } else if (callback) {
+          callback();
+        }
+      }
+      typeChar();
+    }
+
+    function startLetterTyping() {
+      typeWriter('typeSalutation', 'ถึงพี่เจล,', 70, () => {
+        typeWriter('typeP1', 'ขอบคุณที่อยู่ข้างกันมาตลอดทั้งปีนะ ทั้งวันที่ดี วันที่เหนื่อย และทุกช่วงเวลาที่ผ่านเข้ามา', 45, () => {
+          typeWriter('typeP2', 'ปีใหม่ 2027 นี้ ขอให้เป็นปีที่ใจดีกับพี่เจลเยอะๆ มีรอยยิ้มในทุกๆ วัน สุขภาพแข็งแรง และสมหวังในทุกอย่างที่ตั้งใจไว้เลยนะ', 45, () => {
+            typeWriter('typeP3', 'อยู่ด้วยกันทุกปีเลยนะ 🥺✨', 55, () => {
+              document.getElementById('typeSig').style.opacity = '1';
+              launchConfetti();
+            });
+          });
+        });
+      });
+    }
+
     function showFinalLetter() {
       clearTimeout(autoTimer);
       document.getElementById('storySection').style.display = 'none';
@@ -521,19 +605,26 @@
         if (step >= lines.length) {
           outroScreen.style.display = 'none';
           document.body.classList.remove('black-mode');
-          document.getElementById('scrollWrapper').style.display = 'flex';
-          launchConfetti();
+          document.getElementById('finalStage').style.display = 'flex';
+
+          // ดึงรูปทั้งหมดมาวิ่ง 2 ฝั่ง
+          const allImgs = [...photoList, ...photoList].map(src => '<img src="' + src + '" loading="lazy">').join('');
+          document.getElementById('leftTrack').innerHTML = allImgs;
+          document.getElementById('rightTrack').innerHTML = allImgs;
+
+          startLetterTyping();
           return;
         }
 
         outroLine.innerText = lines[step];
         outroLine.style.opacity = '1';
 
+        // แสดงค้างไว้นานขึ้น (2.8 วินาทีต่อประโยค)
         setTimeout(() => {
           outroLine.style.opacity = '0';
           step++;
-          setTimeout(showNextLine, 600);
-        }, 1800);
+          setTimeout(showNextLine, 800);
+        }, 2800);
       }
 
       showNextLine();
