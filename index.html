@@ -294,7 +294,7 @@
   <button class="music-btn" onclick="toggleMusic()" id="musicBtn">⏸️ ปิดเพลง</button>
   <div id="yt-player"></div>
 
-  <script src="https://www.youtube.comiframe_api"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     const YOUTUBE_VIDEO_ID = 'rc7KnQAh_1I';
     let player;
@@ -350,7 +350,7 @@ return;
 }
 if (currentIdx < 0) currentIdx = 0;
 document.getElementById('storyImg').src = photoList[currentIdx];
-document.getElementById('storyCaption').innerText = ความทรงจำที่ ${currentIdx + 1} / ${photoList.length} 🤍;
+document.getElementById('storyCaption').innerText = 'ความทรงจำที่ ${currentIdx + 1} / ${photoList.length} 🤍';
 document.getElementById('prevBtn').style.display = currentIdx > 0 ? 'block' : 'none';
 const nextBtn = document.getElementById('nextBtn');
 if (currentIdx === photoList.length - 1) {
