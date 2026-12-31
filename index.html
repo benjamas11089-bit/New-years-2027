@@ -241,12 +241,18 @@
     margin-bottom: 10px;
   }
   .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff758c, #ff7eb3); }
-  .polaroid-frame img {transition: opacity 0.6s ease, transform 0.6s ease;
-    width: 100%; height: 300px;
-    object-fit: cover;
-    border-radius: 6px;
-    display: block;
-  }
+  .polaroid-frame img {
+  width: 100%; height: 300px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.polaroid-frame img.is-visible {
+  opacity: 1;
+}
+
 
   /* ม้วนจดหมายตอนท้าย + รูปเลื่อน 2 ฝั่ง */
   .final-stage {
@@ -570,6 +576,9 @@
       chatBody.insertBefore(row, typingBox);
     }
 
+        let isPhotoTransitioning = false;
+    let photoToken = 0;
+
     function startChatSequence() {
       if (chatStarted) return;
       chatStarted = true;
@@ -587,51 +596,102 @@
       setTimeout(() => {
         const blackout = document.getElementById('blackoutScreen');
         blackout.style.display = 'flex';
-        setTimeout(() => { blackout.style.opacity = '1'; }, 50);
+        blackout.style.opacity = '0';
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            blackout.style.opacity = '1';
+          });
+        });
+
+        setTimeout(() => {
+          document.getElementById('chatScreen').style.display = 'none';
+          document.body.classList.add('black-mode');
+          document.getElementById('storySection').style.display = 'flex';
+          document.getElementById('musicBtn').style.display = 'block';
+
+          if (player && typeof player.playVideo === 'function') {
+            player.unMute();
+            player.setVolume(100);
+            player.seekTo(23, true);
+            player.playVideo();
+            isPlaying = true;
+          }
+
+          showPhoto(0, { instant: true });
+
+          requestAnimationFrame(() => {
+            blackout.style.opacity = '0';
+          });
+          setTimeout(() => {
+            blackout.style.display = 'none';
+          }, 800);
+        }, 1400);
       }, 5600);
-
-      setTimeout(() => {
-        document.getElementById('chatScreen').style.display = 'none';
-        document.body.classList.add('black-mode');
-        document.getElementById('blackoutScreen').style.display = 'none';
-        document.getElementById('storySection').style.display = 'flex';
-        document.getElementById('musicBtn').style.display = 'block';
-
-        if (player && typeof player.playVideo === 'function') {
-          player.unMute();
-          player.setVolume(100);
-          player.seekTo(23, true);
-          player.playVideo();
-          isPlaying = true;
-        }
-        showPhoto(0);
-      }, 7000);
     }
 
-    function showPhoto(idx) {
+    function showPhoto(idx, { instant = false } = {}) {
       clearTimeout(autoTimer);
-      currentIdx = idx;
-      if (currentIdx >= photoList.length) { showFinalLetter(); return; }
-      if (currentIdx < 0) currentIdx = 0;
+      if (idx >= photoList.length) { showFinalLetter(); return; }
+      if (idx < 0) idx = 0;
 
-      document.getElementById('storyImg').src = photoList[currentIdx];
-      document.getElementById('storyCaption').innerText = 'ความทรงจำที่ ' + (currentIdx + 1) + ' / ' + photoList.length + ' 🤍';
-      document.getElementById('prevBtn').style.display = currentIdx > 0 ? 'block' : 'none';
+      const img = document.getElementById('storyImg');
+      const token = ++photoToken;
 
-      const nextBtn = document.getElementById('nextBtn');
-      nextBtn.innerText = (currentIdx === photoList.length - 1) ? '💌 ไปอ่านจดหมายต่อ' : 'รูปถัดไป ➡️';
+      const applySlide = () => {
+        if (token !== photoToken) return;
 
-      const bar = document.getElementById('progressBar');
-      bar.style.transition = 'none';
-      bar.style.width = '0%';
-      void bar.offsetWidth;
-      bar.style.transition = 'width 4.5s linear';
-      bar.style.width = '100%';
+        currentIdx = idx;
+        const nextSrc = photoList[currentIdx];
 
-      autoTimer = setTimeout(() => { showPhoto(currentIdx + 1); }, 4500);
+        document.getElementById('storyCaption').innerText = 'ความทรงจำที่ ' + (currentIdx + 1) + ' / ' + photoList.length + ' 🤍';
+        document.getElementById('prevBtn').style.display = currentIdx > 0 ? 'block' : 'none';
+
+        const nextBtn = document.getElementById('nextBtn');
+        nextBtn.innerText = (currentIdx === photoList.length - 1) ? '💌 ไปอ่านจดหมายต่อ' : 'รูปถัดไป ➡️';
+
+        const bar = document.getElementById('progressBar');
+        bar.style.transition = 'none';
+        bar.style.width = '0%';
+        void bar.offsetWidth;
+        bar.style.transition = 'width 4.5s linear';
+        bar.style.width = '100%';
+
+        const reveal = () => {
+          if (token !== photoToken) return;
+          requestAnimationFrame(() => {
+            img.classList.add('is-visible');
+            isPhotoTransitioning = false;
+          });
+        };
+
+        img.classList.remove('is-visible');
+        if (img.getAttribute('src') === nextSrc && img.complete) {
+          reveal();
+        } else {
+          img.onload = reveal;
+          img.onerror = reveal;
+          img.src = nextSrc;
+        }
+
+        autoTimer = setTimeout(() => { showPhoto(currentIdx + 1); }, 4500);
+      };
+
+      if (instant || !img.classList.contains('is-visible')) {
+        applySlide();
+        return;
+      }
+
+      isPhotoTransitioning = true;
+      img.classList.remove('is-visible');
+      setTimeout(applySlide, 500);
     }
 
-    function changePhoto(step) { showPhoto(currentIdx + step); }
+    function changePhoto(step) {
+      if (isPhotoTransitioning) return;
+      showPhoto(currentIdx + step);
+    }
+
 
     // ฟังก์ชันพิมพ์ตัวอักษรทีละตัวในจดหมาย
     function typeWriter(elementId, text, speed, callback) {
