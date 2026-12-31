@@ -801,15 +801,27 @@
           return;
         }
 
-        outroLine.innerText = lines[step];
+                outroLine.textContent = '';
         outroLine.style.opacity = '1';
 
-        // แสดงค้างไว้นานขึ้น (2.8 วินาทีต่อประโยค)
-        setTimeout(() => {
-          outroLine.style.opacity = '0';
-          step++;
-          setTimeout(showNextLine, 800);
-        }, 2800);
+        const text = lines[step];
+        let charIdx = 0;
+
+        function typeOutroChar() {
+          if (charIdx < text.length) {
+            outroLine.textContent += text.charAt(charIdx);
+            charIdx++;
+            setTimeout(typeOutroChar, 90);
+          } else {
+            setTimeout(() => {
+              outroLine.style.opacity = '0';
+              step++;
+              setTimeout(showNextLine, 800);
+            }, 1800);
+          }
+        }
+
+        typeOutroChar();
       }
 
       showNextLine();
