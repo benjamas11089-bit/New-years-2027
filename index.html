@@ -241,18 +241,67 @@
     margin-bottom: 10px;
   }
   .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff758c, #ff7eb3); }
+      .story-section {
+    max-width: 500px !important;
+  }
+  .polaroid-frame {
+    padding: 14px 16px 28px 16px !important;
+    background: #000 !important;
+  }
   .polaroid-frame img {
-  width: 100%; height: 300px;
-  object-fit: cover;
-  border-radius: 6px;
-  display: block;
-  opacity: 0;
-  transition: opacity 0.55s ease, transform 0.55s ease;
-}
-.polaroid-frame img.is-visible {
-  opacity: 1;
-}
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    background: #000;
+    opacity: 0;
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .polaroid-frame img.is-visible {
+    opacity: 1;
+  }
+  #prevBtn,
+  #nextBtn {
+    display: none !important;
+  }
+  .chat-screen {
+    max-width: 480px !important;
+    height: 620px !important;
+  }
+  .bubble-left {
+    font-size: 1.15rem !important;
+  }
+  .envelope-section {
+    max-width: 430px !important;
+  }
+  .header-text {
+    font-size: 1.75rem !important;
+  }
+  .main-btn {
+    font-size: 1.2rem !important;
+    padding: 15px 34px !important;
+  }
 
+    display: none !important;
+  }
+  .chat-screen {
+    max-width: 480px !important;
+    height: 620px !important;
+  }
+  .bubble-left {
+    font-size: 1.15rem !important;
+  }
+  .envelope-section {
+    max-width: 430px !important;
+  }
+  .header-text {
+    font-size: 1.75rem !important;
+  }
+  .main-btn {
+    font-size: 1.2rem !important;
+    padding: 15px 34px !important;
+  }
 
   /* ม้วนจดหมายตอนท้าย + รูปเลื่อน 2 ฝั่ง */
   .final-stage {
@@ -645,11 +694,7 @@
         const nextSrc = photoList[currentIdx];
 
         document.getElementById('storyCaption').innerText = 'ความทรงจำที่ ' + (currentIdx + 1) + ' / ' + photoList.length + ' 🤍';
-        document.getElementById('prevBtn').style.display = currentIdx > 0 ? 'block' : 'none';
-
-        const nextBtn = document.getElementById('nextBtn');
-        nextBtn.innerText = (currentIdx === photoList.length - 1) ? '💌 ไปอ่านจดหมายต่อ' : 'รูปถัดไป ➡️';
-
+      
         const bar = document.getElementById('progressBar');
         bar.style.transition = 'none';
         bar.style.width = '0%';
