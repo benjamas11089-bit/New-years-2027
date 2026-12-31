@@ -699,7 +699,7 @@
         bar.style.transition = 'none';
         bar.style.width = '0%';
         void bar.offsetWidth;
-        bar.style.transition = 'width 4.5s linear';
+        bar.style.transition = 'width 2.8s linear';
         bar.style.width = '100%';
 
         const reveal = () => {
@@ -719,7 +719,7 @@
           img.src = nextSrc;
         }
 
-        autoTimer = setTimeout(() => { showPhoto(currentIdx + 1); }, 4500);
+        autoTimer = setTimeout(() => { showPhoto(currentIdx + 1); }, 2800);
       };
 
       if (instant || !img.classList.contains('is-visible')) {
